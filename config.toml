@@ -1,0 +1,92 @@
+baseURL = "/"
+defaultContentLanguage = "en"
+relativeURLs = false
+title = "Trang Chủ"
+removePathAccents = true
+buildFuture = true
+enableRobotsTXT = true
+
+[Languages.en]
+contentDir = "content/en"
+locale = "en"
+label = "ENG"
+weight = 1
+
+[outputs]
+home = ["HTML", "RSS", "JSON"]
+
+[sitemap]
+ChangeFreq = "daily"
+Priority = 0.6
+
+[params]
+description = "Merchandise độc quyền phong cách meme dành cho sinh viên ngành Trí tuệ nhân tạo được làm bởi nhóm Medium Rare."
+logo = "./images/logo.png"
+site_name = "OverFIT Merch - Merchandise cho sinh viên AI và IT"
+
+[params.preloader]
+enable = true
+
+[taxonomies]
+category = "categories"
+tag = "tags"
+
+[[params.contacts]]
+icon = "map"
+link = "https://maps.app.goo.gl/9f7hhmNtNGq4KoAJ7"
+title = "227 Nguyễn Văn Cừ, Phường Chợ Quán, Thành phố Hồ Chí Minh"
+
+[[params.contacts]]
+icon = "msg"
+link = "mailto:medium-rare@gmail.com"
+title = "medium-rare@gmail.com"
+
+[[params.contacts]]
+icon = "tel"
+link = "tel:+67676767676"
+title = "+67 676 767 676"
+
+[params.footer]
+copyright = "Tạo bởi Medium Rare"
+note = "Merchandise độc quyền phong cách meme dành cho sinh viên ngành Trí tuệ nhân tạo được làm bởi nhóm Medium Rare."
+
+[[menu.footer]]
+hasChildren = true
+name = "Điều Hướng"
+weight = 1
+
+[[menu.footer]]
+URL = "/about"
+name = "Giới Thiệu"
+parent = "Điều Hướng"
+weight = 1
+
+[[menu.footer]]
+URL = "/products/"
+name = "Sản Phẩm"
+parent = "Điều Hướng"
+weight = 2
+
+[[menu.footer]]
+URL = "/contacts"
+name = "Liên Hệ"
+parent = "Điều Hướng"
+weight = 3
+
+[[menu.header]]
+URL = "/about"
+name = "Giới thiệu"
+weight = 1
+
+[[menu.header]]
+URL = "/products/"
+name = "Sản Phẩm"
+weight = 2
+
+[[menu.header]]
+URL = "/contacts"
+name = "Liên Hệ"
+weight = 3
+
+[permalinks]
+  projects = "/products/:slug/"

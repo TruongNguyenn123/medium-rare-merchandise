@@ -1,0 +1,133 @@
+---
+hero:
+  title: "OverFIT Merch"
+  suptitle: "Chào mừng bạn đã tới với"
+  btn:
+    label: Sản phẩm
+    url: "/products/"
+  text_1: 349.000đ
+  text_2: "Áo <br> Hoodie <br> Zip <br> \"EAT. <br> SLEEP. <br> CODE. <br> GAME.\""
+  text_2_url: "/products/ao-hoodie-zip-eat-sleep-code-game/"
+  text_3: "Merchandise <b>độc quyền</b> phong cách <b>meme</b> dành cho sinh viên ngành <b>Trí tuệ nhân tạo</b> được làm bởi nhóm <b>Medium Rare</b>."
+  text_4:  Liên hệ nhóm tại đây!
+  text_5: "Nhóm là Startup mong muốn mang lại trải nghiệm đồ dùng **mới mẻ** và **chất lượng** cho sinh viên"
+  btn_link: Đọc thêm về nhóm
+  btn_link_url: "/about"
+
+
+section_about:
+  suptitle: "Giới Thiệu"
+  title: "Merchandise cho <b class='text--main'>sinh viên</b>, vì <b class='text--main'>sinh viên</b>."
+  subtitle: Khi chất công nghệ hòa cùng phong cách sinh viên trường Ú.
+  heading: Code có thể bug, model có thể overfit, nhưng outfit thì không thể thiếu chất.
+  desc: Medium Rare sinh ra từ những đêm chạy deadline rớt nước mắt và những lần train model cháy GPU của sinh viên HCMUS. Tụi mình biến văn hóa tech thành phong cách sống – từ những chiếc áo, sticker mang đậm tính meme kinh điển, cho đến những thiết kế tối giản, thanh lịch để bạn tự tin mặc từ giảng đường đến phòng lab.
+  stat:
+    - val: "**100**%"
+      title: "Chất vải cotton 250gsm thoáng mát, chuẩn form"
+    - val: "**0** Bug"
+      title: "Đường may tỉ mỉ, kiểm tra kỹ từng chiếc áo"
+    - val: "**48** giờ"
+      title: "Giao hàng nhanh chóng"
+    - val: "**5**★"
+      title: "Được sinh viên trường Ú tin tưởng ủng hộ"
+
+section_features:
+  img: './images/2.1.png'
+  suptitle: "đặc trưng"
+  title: Điều Gì Khiến Sản Phẩm Của Chúng Mình Khác Biệt
+  subtitle: Bạn đang tìm kiếm phong cách riêng cho góc học tập và outfit lên giảng đường?
+  desc: Tại Medium Rare, tụi mình tận tâm biến những ý tưởng công nghệ thành các sản phẩm đời thực đầy sáng tạo và tinh tế. Xuất phát từ chính trải nghiệm của sinh viên AI và IT, Medium Rare là lựa chọn lý tưởng giúp bạn thể hiện cá tính riêng qua những món đồ độc đáo, vừa vặn với nhịp sống giảng đường.
+  list:
+    - item: Lắng nghe sinh viên
+    - item: Tôn trọng chất riêng
+    - item: Cân đối chi phí
+    - item: Chăm chút từng chi tiết
+    - item: Đa dạng sản phẩm cho sinh viên
+  note: Đồng hành cùng bạn biến mỗi ngày chạy deadline thành một ngày phong cách.
+  btn:
+    label: Tìm Hiểu Thêm
+    url: "/about"
+
+section_features_gallery:
+  suptitle: "nhận xét"
+  title: "Nhận xét người dùng"
+  gallery:
+    - title: Elon Musk
+      desc: Năm 2030 tất cả mọi người trên thế giới sẽ mặc áo của OverFIT Merch
+      img: './images/features/elonmusk.png'
+    - title: Thắng Ngọt
+      desc: Thứ "mai thúy" duy nhất tôi chơi là OverFIT Merch
+      img: './images/features/thangngot.png'
+    - title: Mr Beast
+      desc: Nếu nhiều hơn 100 sinh viên HCMUS mua áo của OverFIT Merch, tôi sẽ xây căn tin mới cho trường. 
+      img: './images/features/mrbeast.png'
+    - title: Cristiano Ronaldo
+      desc: Sau khi vô địch World Cup, tôi muốn quả bóng vàng của tôi thiết kế bởi Medium Rare.
+      img: './images/features/ronaldo.jpg'
+
+
+section_services:
+  suptitle: "dịch vụ"
+  title: Chọn Mẫu Có Sẵn Hay Tự Thiết Kế Dấu Ấn Riêng?
+  subtitle: Chào Mừng Đến Với Thế Giới Merchandise Của Dân Công Nghệ
+  desc: Từ những chiếc áo thun meme AI hài hước đến các thiết kế tối giản mang dấu ấn HCMUS, tụi mình mang đến nhiều phong cách và phụ kiện đa dạng, sẵn sàng đồng hành cùng bạn từ phòng lab đến giảng đường.
+  note: "<a href='/products' style='color: inherit;'>Khám phá ngay</a>"
+  items:
+    - item: Đặt Mẫu Có Sẵn
+      features: 
+       - feature: Giao ngay không cần chờ
+       - feature: Size số và mẫu mã đa dạng
+       - feature: Thiết kế độc quyền
+      icon: './images/4.1.png'
+    - item: Đặt Theo Yêu Cầu
+      features: 
+       - feature: Tự do tùy biến
+       - feature: Hỗ trợ tối ưu thiết kế
+       - feature: Giảm giá cho số lượng lớn
+      icon: './images/4.2.png'
+
+section_catalog:
+  suptitle: "SẢN PHẨM"
+  title: "Best Seller"
+
+section_services_gallery:
+  suptitle: "DANH MỤC"
+  title: Danh Mục Sản Phẩm
+  categories:
+    - name: "Áo thun"
+      url: "/products/#ao-thun"
+      img: "./images/categories/cat-ao-thun.jpg"
+    - name: "Keycap"
+      url: "/products/#keycap"
+      img: "./images/categories/cat-keycap.jpg"
+    - name: "Móc khóa"
+      url: "/products/#moc-khoa"
+      img: "./images/categories/cat-moc-khoa.jpg"
+    - name: "Ốp lưng"
+      url: "/products/#op-lung"
+      img: "./images/categories/cat-op-lung.jpg"
+    - name: "Sổ tay"
+      url: "/products/#so-tay"
+      img: "./images/categories/cat-so-tay.jpg"
+    - name: "Sticker"
+      url: "/products/#sticker"
+      img: "./images/categories/cat-sticker.jpg"
+    - name: "Lót chuột"
+      url: "/products/#lot-chuot"
+      img: "./images/categories/cat-lot-chuot.jpg"
+    - name: "Custom"
+      url: "/products/#custom"
+      img: "./images/categories/custom.png"
+  placeholders:
+    - img: "./images/categories/placeholder-1.jpg"
+      alt: "Sắp ra mắt"
+
+
+section_contacts:
+  suptitle: "liên hệ"
+  title: Bạn Có Ý Tưởng Riêng?
+  subtitle: Dù bạn muốn hỏi thêm về size áo, tư vấn thiết kế áo lớp, đồng phục CLB hay chỉ đơn giản là góp ý thêm một chiếc meme mới cho bộ sưu tập, đừng ngần ngại gửi tin nhắn cho tụi mình nhé!
+  contact: "Gọi điện <a href='tel:+67676767676' class='text--note'>+67 676 767 676</a> hoặc gửi mail <a href='mailto:medium-rare@gmail.com' class='text--note'>medium-rare@gmail.com</a>"
+  btn:
+    label: Liên hệ
+    url: "/contacts"

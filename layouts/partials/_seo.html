@@ -1,0 +1,14 @@
+<meta charset="utf-8" />
+<title>{{ .Site.Params.site_name }} | {{ .Title | truncate 60 }}</title>
+<meta name="description" content="{{ .Site.Params.description | truncate 160 }}" />
+
+<link rel="canonical" href="{{ .Permalink | absURL }}" />
+
+<link href="{{ `./fav/favicon.ico?v=2` | relURL }}" rel="icon" type="image/x-icon" />
+
+<link rel="apple-touch-icon" sizes="144x144" href="{{ `./fav/apple-touch-icon.png?v=2` | relURL }}" />
+<link rel="icon" type="image/png" sizes="32x32" href="{{ `./fav/favicon-32x32.png?v=2` | relURL }}" />
+<link rel="icon" type="image/png" sizes="16x16" href="{{ `./fav/favicon-16x16.png?v=2` | relURL }}" />
+
+<link rel="manifest" href="{{ `./fav/site.webmanifest?v=2` | relURL }}" />
+<meta name="theme-color" content="#f5f5f5" />

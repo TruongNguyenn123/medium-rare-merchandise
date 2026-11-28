@@ -1,0 +1,74 @@
+{{ define "main" }}
+
+<section class="error-page">
+  <div>
+    <div class="text-center">
+      {{ .Scratch.Set "logo_h" "64" }}
+      {{- partial "_logo.html" . -}}
+      <h1>404</h1>
+      <h3>Không Tìm Thấy Trang</h3>
+      <p>
+        Đường dẫn bạn truy cập có thể bị sai hoặc <br />trang đã được gỡ bỏ.
+      </p>
+      <div>
+        <a href="/" class="btn"><b><span>Quay về trang chủ</span><span>Quay về trang chủ</span></b></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  html,
+  body {
+    height: 100%;
+  }
+
+  footer {
+    display: none;
+  }
+
+  .btn_top {
+    display: none;
+  }
+
+  .page__wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .error-page {
+    padding: 24px 16px;
+  }
+
+  .error-page .logo {
+    margin-bottom: 16px;
+  }
+
+  .text-center {
+    text-align: center;
+  }
+
+  h1 {
+    margin: 0 auto;
+    font-size: 9em;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .error-page h3 {
+    margin: 12px auto 8px;
+  }
+
+  .error-page p {
+    margin: 0 auto 24px;
+    line-height: 1.5;
+  }
+
+  .btn {
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+</style>
+
+{{ end }}

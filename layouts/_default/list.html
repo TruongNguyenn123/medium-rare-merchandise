@@ -1,0 +1,36 @@
+{{ define "main" }}
+
+<div>
+
+  {{- partial "header.html" . -}}
+
+</div>
+<article class="page__single">
+
+  <div class="container">
+    {{ if .Params.heading }}
+      <h2 class="page__title">{{ .Params.heading }}</h2>
+    {{ end }}
+
+    <div class="page__row">
+      {{ range .Data.Pages }}
+      <a class="card-line" href="{{ .Permalink }}">
+        <h3 class="card-line__title">{{ .Title | truncate 250 }}</h3>
+        <svg class="icon" width="24" height="24">
+          <use xlink:href="#arr-lt"></use>
+        </svg>
+      </a>
+      {{ end }}
+    </div>
+
+    <section>
+      <div class="container">
+        {{ .Content }}
+      </div>
+    </section>
+
+  </div>
+
+</article>
+
+{{ end }}

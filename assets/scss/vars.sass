@@ -1,0 +1,76 @@
+$black: #000
+$white: #fff
+$dark: #252527
+
+$main: #B95E06
+$textMain: #C37B22
+
+$ffHeading: 'Manrope'
+$ffText: 'Manrope'
+$ffBack: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"
+
+$lg: 1200
+$md: 991
+$sm: 768
+$xs: 480
+
+$trs: all 0.35s ease-in-out
+$brs: 8px
+
+$gap1: 8px
+$gap2: 16px
+$gap3: 24px
+$gap4: 32px
+$gap8: 64px
+
+=ft($fz, $lh: 16, $fw: 400, $ff: $ffText)
+	$lh: $lh/$fz
+	$fz: $fz/16 + rem
+	$ff: $ff, $ffBack
+	font: $fw $fz/$lh $ff
+
+=theme($theme)
+	@if $theme == dark
+		background-color: $dark
+		color: $white
+	@if $theme == main
+		background-color: $main
+		color: $white
+
+=sz($w, $h)
+	width: $w
+	height: $h
+
+=flex($fx, $ai, $jc, $fxw)
+	display: $fx
+	align-items: $ai
+	justify-content: $jc
+	flex-wrap: $fxw
+
+=ps($params...)
+	position: nth($params, 1)
+	@each $par, $val in $params
+		@if $par != null and $val != null
+			@each $x in $par
+				@if $x == t
+					top: $val
+				@if $x == b
+					bottom: $val
+				@if $x == l
+					left: $val
+				@if $x == r
+					right: $val
+
+=maw($brkp)
+	@media only screen and (max-width: $brkp+"px")
+		@content
+
+=miw($brkp)
+	@media only screen and (min-width: $brkp+"px")
+		@content
+
+\:root
+	font-family: $ffText, $ffBack
+	--gapSection: 75px
+	+maw($xs)
+		--gapSection: 50px

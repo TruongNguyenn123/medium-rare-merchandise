@@ -1,0 +1,10 @@
+
+{{ $logo_h := .Scratch.Get "logo_h" }}
+
+<a class="logo" href="{{ `/`| relLangURL }}">
+   {{ if $.Site.Params.logo }}
+   <img src="{{ $.Site.Params.logo | relURL }}" alt="{{ .Site.Params.site_name }}"{{ if $logo_h }} height="{{ $logo_h }}"{{ end }}>
+   {{ else }}
+   {{ $.Site.Params.site_name | markdownify }}
+   {{ end }}
+</a>

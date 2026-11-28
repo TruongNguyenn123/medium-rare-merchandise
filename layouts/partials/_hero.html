@@ -1,0 +1,61 @@
+{{ $data := index hugo.Data .Site.Language.Lang }}
+
+{{ if $data.homepage.hero }}
+{{ with $data.homepage.hero }}
+<section class="section section--hero">
+    <div class="hero container">
+        <div class="hero__container">
+            <div class="hero__row">
+                <div class="hero__col">
+                    <hgroup>
+                        <p class="subtitle">{{ .suptitle }}</p>
+                        <h1 class="h1">{{ .title | markdownify }}</h1>
+                    </hgroup>
+
+                    <a href="{{ with .btn.url }}{{ . }}{{ else }}/products/{{ end }}" class="btn">
+                        <b><span>{{ .btn.label }}</span><span>{{ .btn.label }}</span></b>
+                    </a>
+                </div>
+                <div class="hero__col">
+                    <p class="text--main" style="font-size: 1.5rem; font-weight: 700; margin-bottom: 0.25rem;">
+                        {{ .text_1 | safeHTML }}
+                    </p>
+                    <p class="h4">
+                        <a href="{{ with .text_2_url }}{{ . }}{{ else }}/products/{{ end }}" style="color: inherit;">
+                            {{ .text_2 | safeHTML }}
+                        </a>
+                    </p>
+                    <a href="{{ with .text_2_url }}{{ . }}{{ else }}/products/{{ end }}" class="text--main"
+                        title="Xem chi tiết">
+                        <svg class="icon" width="48" height="48" style="cursor: pointer; transition: transform 0.2s;">
+                            <use xlink:href="#arr-r"></use>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+            <div class="hero__row">
+                <div class="hero__col">
+                    <p>{{ .text_3 | safeHTML }}</p>
+                    <p class="text--main">
+                        <b>
+                            <a href="/contacts" style="color: inherit;">
+                                {{ .text_4 }}
+                            </a>
+                        </b>
+                    </p>
+                    <div class="hero__soc">
+                        {{- partial "_soc.html" . -}}
+                    </div>
+                </div>
+                <div class="hero__col">
+                    <p>
+                        {{ .text_5 | markdownify }}
+                    </p>
+                    <a href="{{ with .btn_link_url }}{{ . }}{{ else }}#{{ end }}" class="btn--link">{{ .btn_link }}</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{{ end }}
+{{ end }}

@@ -1,0 +1,24 @@
+{{ define "main" }}
+
+<main>
+  <div>
+
+    {{- partial "header.html" . -}}
+
+  </div>
+  <div class="page">
+
+    <section class="hero__single" style="background-image:url('../images/bg/9.1.png')">
+      <div class="container">
+        <h1>{{ .Title }}</h1>
+        {{- partial "_breadcrumbs.html" . -}}
+      </div>
+    </section>
+
+    {{- partial "_contacts-sec-cta.html" . -}}
+
+    {{- partial "_sec-map.html" . -}}
+
+  </div>
+</main>
+{{ end }}

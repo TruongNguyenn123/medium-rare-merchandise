@@ -1,0 +1,149 @@
+<button class="cart-toggle" id="cartToggle" type="button" aria-label="Mở giỏ hàng" aria-expanded="false"
+    aria-controls="cartDrawer">
+    🛒
+    <span class="cart-toggle__badge" id="cartCountBadge" aria-live="polite">0</span>
+</button>
+
+<button class="cart-backdrop" id="cartBackdrop" type="button" aria-label="Đóng giỏ hàng" hidden></button>
+
+<aside class="cart-drawer" id="cartDrawer" aria-label="Giỏ hàng" aria-hidden="true" inert>
+    <div class="cart-drawer__header">
+        <h2>🛒 Giỏ hàng của bạn</h2>
+        <button class="cart-drawer__close" type="button" data-cart-close aria-label="Đóng giỏ hàng">&times;</button>
+    </div>
+
+    <div class="cart-items" id="cartItemsList" data-products-url="{{ "products/" | relURL }}">
+        <div class="cart-empty-state">
+            <p class="cart-empty">Giỏ hàng của bạn đang trống.</p>
+            <a href="{{ "products/" | relURL }}" class="cart-empty__btn" data-cart-close>Khám phá sản phẩm ngay</a>
+        </div>
+    </div>
+    <p class="cart-status" id="cartStatus" role="status" aria-live="polite"></p>
+
+    <div class="cart-drawer__footer">
+        <div class="cart-total">
+            <span>Tổng cộng:</span>
+            <span class="cart-total__amount" id="cartTotalPrice">0đ</span>
+        </div>
+        <button class="cart-checkout" id="cartCheckout" type="button" disabled>
+            Tiến hành thanh toán
+        </button>
+    </div>
+</aside>
+
+<div class="checkout-modal" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle" hidden>
+    <div class="checkout-modal__content">
+        <div class="checkout-modal__header">
+            <h2 id="checkoutTitle">📦 Thông tin đặt hàng</h2>
+            <button class="checkout-modal__close" type="button" data-checkout-close aria-label="Đóng">&times;</button>
+        </div>
+        <div class="checkout-summary-bar">
+            <span>Tổng thanh toán:</span>
+            <strong id="checkoutSummaryTotal">0đ</strong>
+        </div>
+        <form class="checkout-form" id="checkoutForm">
+            <div class="checkout-field">
+                <label for="checkoutName">Họ và tên người nhận <span class="req">*</span></label>
+                <input id="checkoutName" name="name" type="text" autocomplete="name" placeholder="Ví dụ: Nguyễn Văn A"
+                    required>
+            </div>
+            <div class="checkout-field">
+                <label for="checkoutPhone">Số điện thoại liên hệ <span class="req">*</span></label>
+                <input id="checkoutPhone" name="phone" type="tel" pattern="[0-9]{9,11}" autocomplete="tel"
+                    placeholder="Ví dụ: 0912345678" required>
+            </div>
+            <div class="checkout-field">
+                <label for="checkoutAddress">Địa chỉ giao hàng <span class="req">*</span></label>
+                <input id="checkoutAddress" name="address" type="text" autocomplete="street-address"
+                    placeholder="Ví dụ: KTX Khu B, ĐHQG-HCM, Dĩ An" required>
+            </div>
+            <div class="checkout-field">
+                <label>Phương thức thanh toán <span class="req">*</span></label>
+                <div class="payment-options">
+                    <label class="payment-radio">
+                        <input type="radio" name="payment" value="cod" checked>
+                        <span>💵 Thanh toán khi nhận hàng (COD)</span>
+                    </label>
+                    <label class="payment-radio">
+                        <input type="radio" name="payment" value="bank">
+                        <span>💳 Chuyển khoản Ngân hàng</span>
+                    </label>
+                </div>
+                <div class="bank-info-box" id="bankInfoBox" hidden>
+                    <p><strong>Thông tin chuyển khoản nhanh:</strong></p>
+                    <p>• Ngân hàng: <strong>Medium Rare Bank</strong></p>
+                    <p>• Số tài khoản: <strong>6767676767</strong></p>
+                    <p>• Chủ tài khoản: <strong>OverFIT Merch</strong></p>
+                    <p>• Nội dung: <strong>[Số ĐT] - OverFIT Merch</strong></p>
+                    <p style="color: #ef4444;"><strong style="color: inherit;">Lưu ý:</strong> Đây là giao dịch ảo, vui
+                        lòng không chuyển tiền.</p>
+                </div>
+            </div>
+            <div class="checkout-field">
+                <label for="checkoutNote">Ghi chú đơn hàng (tùy chọn)</label>
+                <input id="checkoutNote" name="note" type="text" placeholder="Ví dụ: Giao ngoài giờ hành chính">
+            </div>
+            <p class="checkout-status" id="checkoutStatus" role="status" aria-live="polite"></p>
+            <div class="checkout-form__actions">
+                <button class="checkout-form__cancel" type="button" data-checkout-close>Quay lại</button>
+                <button class="checkout-form__submit" type="submit">Hoàn tất đặt hàng</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="order-success-modal" id="orderSuccessModal" role="dialog" aria-modal="true"
+    aria-labelledby="orderSuccessTitle" hidden>
+    <div class="order-success-modal__content">
+        <div class="order-success-icon">🎉</div>
+        <h2 id="orderSuccessTitle">Đặt Hàng Thành Công!</h2>
+        <p style="color: #ef4444;"><strong>Lưu ý:</strong> Đây là giao dịch ảo, không có thanh toán nào xảy ra thật và
+            thông tin của bạn không được lưu lại.</p>
+
+        <div class="order-receipt">
+            <div class="receipt-row">
+                <span>Mã đơn hàng:</span>
+                <strong class="receipt-highlight" id="receiptOrderId">#OM-2026-8888</strong>
+            </div>
+            <div class="receipt-row">
+                <span>Người nhận:</span>
+                <strong id="receiptCustomer">--</strong>
+            </div>
+            <div class="receipt-row">
+                <span>Số điện thoại:</span>
+                <strong id="receiptPhone">--</strong>
+            </div>
+            <div class="receipt-row">
+                <span>Địa chỉ nhận:</span>
+                <strong id="receiptAddress">--</strong>
+            </div>
+            <div class="receipt-row">
+                <span>Thanh toán:</span>
+                <strong id="receiptPayment">--</strong>
+            </div>
+            <div class="receipt-row receipt-row--total">
+                <span>Tổng giá trị đơn:</span>
+                <strong class="receipt-highlight" id="receiptTotal">0đ</strong>
+            </div>
+        </div>
+
+        <button class="order-success-btn" type="button" data-success-close>
+            Tiếp tục mua sắm
+        </button>
+    </div>
+</div>
+
+<div class="order-success-modal" id="feedbackSuccessModal" role="dialog" aria-modal="true"
+    aria-labelledby="feedbackSuccessTitle" hidden>
+    <div class="order-success-modal__content">
+        <div class="order-success-icon" id="feedbackSuccessIcon">✉️</div>
+        <h2 id="feedbackSuccessTitle">Gửi Tin Nhắn Thành Công!</h2>
+        <p class="order-success-subtitle" id="feedbackSuccessMessage"
+            style="margin-top: 10px; margin-bottom: 24px; color: #ef4444; line-height: 1.6;">
+            Đây chỉ là hộp thoại mô phỏng, không có thông tin nào được gửi đi hay lưu lại.
+        </p>
+        <button class="order-success-btn" type="button" data-feedback-close>
+            Đóng
+        </button>
+    </div>
+</div>

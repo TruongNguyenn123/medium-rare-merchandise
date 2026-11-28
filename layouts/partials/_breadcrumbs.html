@@ -1,0 +1,36 @@
+
+
+<section aria-label="breadcrumb" class="breadcrumb__wrap">
+	<nav class="container">
+		{{- $current := . -}}
+		{{- $trail := slice -}}
+		{{- $page := . -}}
+		{{- range seq 10 -}}
+			{{- if $page -}}
+				{{- $trail = $trail | append $page -}}
+				{{- if $page.Parent -}}
+					{{- $page = $page.Parent -}}
+				{{- else if not $page.IsHome -}}
+					{{- $page = $page.Site.Home -}}
+				{{- else -}}
+					{{- $page = false -}}
+				{{- end -}}
+			{{- end -}}
+		{{- end -}}
+		{{- $trail = collections.Reverse $trail -}}
+		<ol class="breadcrumbs" itemscope itemtype="https://schema.org/BreadcrumbList">
+			{{- range $i, $p := $trail -}}
+				{{- if $i -}}
+				<li class="breadcrumbs__item" aria-hidden="true">›</li>
+				{{- end -}}
+				<li class="breadcrumbs__item{{ if eq $p $current }} breadcrumbs__item--active{{ end }}" itemprop="itemListElement"
+					itemscope itemtype="https://schema.org/ListItem">
+					<a itemprop="item" href="{{ $p.RelPermalink }}">
+						<span itemprop="name">{{ $p.Title | truncate 50 }}</span>
+						<meta itemprop="position" content="{{ add $i 1 }}" />
+					</a>
+				</li>
+			{{- end -}}
+		</ol>
+	</nav>
+</section>

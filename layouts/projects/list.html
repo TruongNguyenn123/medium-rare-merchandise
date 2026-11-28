@@ -1,0 +1,146 @@
+{{ define "main" }}
+
+<main>
+  <div>
+
+    {{- partial "header.html" . -}}
+
+  </div>
+  <div class="page">
+
+    <section class="hero__single" style="background-image:url('../images/bg/12.1.png')">
+      <div class="container">
+        <h1>{{ .Title }}</h1>
+        {{- partial "_breadcrumbs.html" . -}}
+      </div>
+    </section>
+
+    <nav class="category-jump-nav" aria-label="Điều hướng nhanh danh mục">
+      <div class="container">
+        <div class="category-jump-pills">
+          <a href="#best-seller" class="category-jump-pill">🔥 Best Seller</a>
+          <a href="#ao-thun" class="category-jump-pill">👕 Áo thun</a>
+          <a href="#keycap" class="category-jump-pill">⌨️ Keycap</a>
+          <a href="#moc-khoa" class="category-jump-pill">🔑 Móc khóa</a>
+          <a href="#op-lung" class="category-jump-pill">📱 Ốp lưng</a>
+          <a href="#so-tay" class="category-jump-pill">📓 Sổ tay</a>
+          <a href="#sticker" class="category-jump-pill">🏷️ Sticker</a>
+          <a href="#lot-chuot" class="category-jump-pill">🖱️ Lót chuột</a>
+          <a href="#custom" class="category-jump-pill">💡 Custom</a>
+        </div>
+      </div>
+    </nav>
+
+    {{- partial "_home-sec-catalog.html" . -}}
+
+    {{ $categories := slice
+    (dict "name" `Áo thun` "id" `ao-thun` "icon" `👕` "subtitle" `PHONG CÁCH GIẢNG ĐƯỜNG` "desc" `Áo thun form rộng
+    oversize 100% cotton 4 chiều thoáng mát, in slogan hài hước đậm chất sinh viên.`)
+    (dict "name" `Keycap` "id" `keycap` "icon" `⌨️` "subtitle" `GÓC HỌC TẬP & GAMING` "desc" `Keycap cơ học custom
+    hình deadline, bug code và meme mèo hài hước cho bàn phím cơ.`)
+    (dict "name" `Móc khóa` "id" `moc-khoa` "icon" `🔑` "subtitle" `PHỤ KIỆN BALO` "desc" `Móc khóa mica acrylic in
+    sắc nét 2 mặt kèm móc kim loại không gỉ, đồng hành cùng bạn trên mọi nẻo đường.`)
+    (dict "name" `Ốp lưng` "id" `op-lung` "icon" `📱` "subtitle" `BẢO VỆ ĐIỆN THOẠI` "desc" `Ốp chống sốc viền dẻo
+    TPU và mặt kính cường lực bóng bẩy, hỗ trợ mọi dòng điện thoại.`)
+    (dict "name" `Sổ tay` "id" `so-tay` "icon" `📓` "subtitle" `GHI CHÉP & PLANNER` "desc" `Sổ tay bìa cứng Dot-grid
+    và Planner A5 chống lóa, thiết kế bìa độc quyền giúp lên kế hoạch học tập hiệu quả.`)
+    (dict "name" `Sticker` "id" `sticker` "icon" `🏷️` "subtitle" `DECAL CHỐNG NƯỚC` "desc" `Sticker vinyl cán màng
+    mờ chống trầy và kháng nước 100%, dán laptop, bình nước không lo bong tróc.`)
+    (dict "name" `Lót chuột` "id" `lot-chuot` "icon" `🖱️` "subtitle" `DESKMAT CỠ LỚN` "desc" `Lót chuột khổ lớn dày
+    3-4mm, bề mặt speed mượt mà và bo viền chắc chắn cho góc bàn học thêm phong cách.`)
+    }}
+
+    {{ range $categories }}
+    {{ $catName := .name }}
+    {{ $catId := .id }}
+    {{ $catIcon := .icon }}
+    {{ $catSubtitle := .subtitle }}
+    {{ $catDesc := .desc }}
+    {{ $items := where $.Pages "Params.cat" $catName }}
+
+    {{ if gt (len $items) 0 }}
+    <section class="section section--projects category-section" id="{{ $catId }}">
+      <div class="container">
+        <div class="row row--1">
+          <div>
+            <hgroup>
+              <h2 class="subtitle">{{ $catSubtitle }}</h2>
+              <p class="h2">{{ $catIcon }} {{ $catName }}</p>
+            </hgroup>
+          </div>
+          <div>
+            <h3 class="h3 text--note">Danh mục {{ $catName }} ({{ len $items }} sản phẩm)</h3>
+            <div class="lead">
+              {{ $catDesc }}
+            </div>
+          </div>
+        </div>
+
+        <div class="bsp-grid" data-category-grid="{{ $catId }}">
+          {{ range $idx, $item := $items }}
+          {{ $imgSrc := "" }}
+          {{ if $item.Params.imgs }}
+          {{ range first 1 $item.Params.imgs }}
+          {{ $imgSrc = .img }}
+          {{ end }}
+          {{ end }}
+          {{ if not $imgSrc }}
+          {{ $imgSrc = "./images/logo.png" }}
+          {{ end }}
+          <article class="bsp-card{{ if ge $idx 4 }} bsp-card--hidden{{ end }}" data-bsp-index="{{ $idx }}">
+            <a href="{{ $item.RelPermalink }}" class="bsp-card__media">
+              <img src="{{ $imgSrc | relURL }}" alt="{{ $item.Title }}" loading="lazy" class="bsp-card__img">
+            </a>
+            <div class="bsp-card__info">
+              <h3 class="bsp-card__title">
+                <a href="{{ $item.RelPermalink }}">{{ $item.Title }}</a>
+              </h3>
+              <div class="bsp-card__cat">{{ with $item.Params.cat }}{{ . }}{{ else }}{{ $catName }}{{ end }}</div>
+              <div class="bsp-card__meta">
+                {{ if $item.Params.price }}
+                <span class="bsp-card__price">{{ $item.Params.price }}</span>
+                {{ end }}
+                {{ with $item.Date }}
+                <span class="bsp-card__year">{{ .Format "2006" }}</span>
+                {{ end }}
+              </div>
+            </div>
+          </article>
+          {{ end }}
+        </div>
+
+        {{ if gt (len $items) 4 }}
+        <div class="bsp-actions category-expand-box">
+          <button class="bsp-btn-loadmore btn-expand-more" type="button" data-expand-category="{{ $catId }}"
+            aria-label="Xem thêm sản phẩm {{ $catName }}">
+            <span>Xem thêm {{ $catName }} (còn {{ sub (len $items) 4 }} sản phẩm) ↓</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+              stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+        </div>
+        {{ end }}
+      </div>
+    </section>
+    {{ end }}
+    {{ end }}
+
+    {{- partial "_single-cta.html" . -}}
+
+  </div>
+</main>
+
+<script>
+  window.addEventListener('load', function () {
+    if (window.location.hash) {
+      setTimeout(function () {
+        var el = document.querySelector(window.location.hash);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }, 350);
+    }
+  });
+</script>
+{{ end }}

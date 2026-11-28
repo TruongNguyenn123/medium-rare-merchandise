@@ -1,0 +1,127 @@
+{{ define "main" }}
+
+<div>
+
+    {{- partial "header.html" . -}}
+
+</div>
+
+<section class="hero__single" style="background-image:url('../../../images/bg/11.1.webp')">
+    <div class="container">
+        <h1>{{ .Title }}</h1>
+        {{- partial "_breadcrumbs.html" . -}}
+    </div>
+</section>
+
+<article class="page__single">
+
+    <div class="container">
+        <div class="page__container">
+            <div class="page__demo single-product-showcase">
+                {{ $imgSrc := "" }}
+                {{ if .Params.imgs }}
+                {{ range first 1 .Params.imgs }}
+                {{ $imgSrc = .img }}
+                {{ end }}
+                {{ end }}
+                {{ if not $imgSrc }}
+                {{ $imgSrc = "./images/logo.png" }}
+                {{ end }}
+                <div class="single-product-image-box">
+                    <img src="{{ $imgSrc | relURL }}" alt="{{ .Title }}" class="single-product-img" loading="eager">
+                </div>
+            </div>
+
+            <section class="product-buy-box" data-product-title="{{ .Title }}" data-product-url="{{ .RelPermalink }}"
+                data-product-price="{{ .Params.price_raw }}">
+                <div class="product-buy-box__price">
+                    <span>Giá bán</span>
+                    <strong>
+                        {{ with .Params.price }}{{ . }}{{ else }}Liên hệ{{ end }}
+                    </strong>
+                </div>
+
+                {{ with .Params.variants }}
+                <label class="product-buy-box__label" for="productVariant">Chọn phân loại / biến thể</label>
+                <select class="product-buy-box__select" id="productVariant">
+                    {{ range . }}
+                    <option value="{{ . }}">{{ . }}</option>
+                    {{ end }}
+                </select>
+                {{ end }}
+
+                <div class="product-buy-box__actions">
+                    <div class="product-buy-box__quantity">
+                        <button type="button" data-quantity-change="-1" aria-label="Giảm số lượng">-</button>
+                        <input id="productQuantity" type="number" value="1" min="1" aria-label="Số lượng">
+                        <button type="button" data-quantity-change="1" aria-label="Tăng số lượng">+</button>
+                    </div>
+                    {{ if .Params.price_raw }}
+                    <button class="product-buy-box__add" type="button" data-cart-add>Thêm vào giỏ hàng</button>
+                    {{ else }}
+                    <button class="product-buy-box__add" type="button" disabled>Chưa có giá bán</button>
+                    {{ end }}
+                </div>
+                <p class="product-buy-box__status" id="productCartStatus" role="status" aria-live="polite"></p>
+            </section>
+
+            <section class="page__desc">
+                <h2>
+                    Mô tả sản phẩm:
+                </h2>
+                <div>
+                    <p class="lead">
+                        {{ .Params.lead }}
+                    </p>
+                    <div>
+                        {{ .Content }}
+                    </div>
+                </div>
+            </section>
+            <section class="page__desc">
+                <h2>
+                    Điểm nổi bật:
+                </h2>
+                <div>
+                    <ul class="check">
+                        {{ range .Params.features }}
+                        <li>{{ .item }}</li>
+                        {{ end }}
+                    </ul>
+                </div>
+            </section>
+            <section class="page__desc">
+                <h2>
+                    Thông tin sản phẩm:
+                </h2>
+                <div>
+                    {{ range .Params.details }}
+                    <p>{{ .item | markdownify }}</p>
+                    {{ end }}
+                </div>
+            </section>
+            {{ with .Params.cite }}
+            <blockquote class="cite">
+                <div class="cite__ava">
+                    <img src="{{ .ava | relURL }}" alt="{{ .author }}">
+                </div>
+                <div class="cite__content">
+                    <div class="cite__desc">
+                        {{ .desc }}
+                    </div>
+                    <div class="cite__info">
+                        <span>{{ .author }}</span>
+                        <span class="text--main">
+                            {{ .job }}
+                        </span>
+                    </div>
+                </div>
+            </blockquote>
+            {{ end }}
+        </div>
+    </div>
+
+</article>
+
+{{- partial "_single-cta.html" . -}}
+{{ end }}

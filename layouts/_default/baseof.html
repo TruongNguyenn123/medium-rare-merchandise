@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="{{ with .Site.Language.Locale }}{{ . }}{{ else }}en-US{{ end }}">
+{{- partial "head.html" . -}}
+
+<body lang="{{ with .Site.Language.Locale }}{{ . }}{{ else }}en-US{{ end }}" class="page__body">
+
+  <div class="page__wrapper">
+
+    {{- partial "preloader.html" . -}}
+    {{- block "main" . }}{{- end }}
+
+  </div>
+
+  {{- partial "_btn-top.html" . -}}
+  {{- partial "footer.html" . -}}
+  {{- partial "cart.html" . -}}
+
+  {{ $cartScript := resources.Get "js/cart.js" | minify | fingerprint }}
+  <script src="{{ $cartScript.Permalink | relURL }}"></script>
+
+  {{- partial "_svg.html" . -}}
+
+</body>
+
+</html>

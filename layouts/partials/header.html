@@ -1,0 +1,86 @@
+<header class="header">
+	<div class="container">
+		<div class="navbar">
+			{{ .Scratch.Set "logo_h" "100" }}
+			{{- partial "_logo.html" . -}}
+
+			<nav class="navbar__nav">
+				{{ range .Site.Menus.header }}
+				<a class="navbar__link" href="{{ .URL | relLangURL }}">{{ .Name }}</a>
+				{{ end }}
+			</nav>
+
+			<div class="navbar__btns">
+				<button class="navbar__toggler" title="open menu" type="button">
+					<svg class="icon" width="24" height="24">
+						<use xlink:href="#menu"></use>
+					</svg>
+				</button>
+			</div>
+		</div>
+	</div>
+
+	<nav class="drawer">
+		<div class="drawer__container">
+			<div class="drawer__header">
+				{{ .Scratch.Set "logo_h" "100" }}
+				{{- partial "_logo.html" . -}}
+
+				<button class="navbar__toggler" title="close menu" type="button">
+					<svg class="icon" width="24" height="24">
+						<use xlink:href="#close"></use>
+					</svg>
+				</button>
+			</div>
+			<div class="drawer__content">
+
+				<nav class="drawer__nav">
+					{{ range .Site.Menus.header }}
+					<a href="{{ .URL }}" target="_self">
+						<span>
+							{{ .Name }}
+						</span>
+						<svg class="icon" width="16" height="16">
+							<use xlink:href="#arr-lt"></use>
+						</svg>
+					</a>
+					{{ end }}
+				</nav>
+			</div>
+		</div>
+	</nav>
+</header>
+
+<script>
+
+	const nav_toggle = document.querySelectorAll('.navbar__toggler');
+	const nav = document.querySelector('.drawer');
+	const link = document.querySelectorAll('.drawer__nav a');
+
+	nav_toggle.forEach(function (el) {
+		el.addEventListener('click', function (event) {
+			nav.classList.toggle('show');
+			this.classList.toggle('active');
+			event.stopPropagation();
+		});
+	});
+
+	link.forEach(function (el) {
+		el.addEventListener('click', function () {
+			nav.classList.remove('show');
+		})
+	})
+
+	document.addEventListener('click', function (event) {
+		const target = event.target;
+
+		const clickedOutsideNavToggle = !Array.from(nav_toggle).some(toggle => toggle.contains(target));
+
+		if (!nav.contains(target) && clickedOutsideNavToggle) {
+			nav.classList.remove('show');
+			nav_toggle.forEach(function (el) {
+				el.classList.remove('active');
+			});
+		}
+	});
+</script>

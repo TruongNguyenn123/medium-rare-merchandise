@@ -1,0 +1,29 @@
+{{ define "main" }}
+
+<section class="hero__wrap">
+    {{- partial "header.html" . -}}
+
+    {{- partial "_hero.html" . -}}
+
+</section>
+<main>
+
+    {{- partial "_home-sec-about.html" . -}}
+
+    {{- partial "_home-sec-features.html" . -}}
+
+    {{- partial "_home-sec-features-gallery.html" . -}}
+
+    <div class="bg--2">
+
+        {{- partial "_home-sec-services.html" . -}}
+
+    </div>
+
+    <div id="products" class="products-main-wrapper">
+        {{- partial "_home-sec-catalog.html" . -}}
+        {{- partial "_home-sec-services-gallery.html" . -}}
+    </div>
+    {{- partial "_home-sec-contacts.html" . -}}
+</main>
+{{ end }}

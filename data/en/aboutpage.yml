@@ -1,0 +1,95 @@
+---
+
+section_teams:
+  suptitle: "thành viên nhóm"
+  title: Nhóm Medium Rare
+  subtitle: Các thành viên lớp <b class='text--main'>26TNT1</b> đóng góp xây dựng vào <b class='text--main'>Đồ Án 1</b>
+  teams:
+    - name: Trần Thiên Phúc
+      exp: Nhóm trưởng
+      desc: "Lên ý tưởng.<br>Thiết kế sản phẩm.<br>Làm web chính."
+      img: './images/teams/tran_thien_phuc.jpg'
+      contacts:
+        - icon: fb 
+          url: https://www.facebook.com/ttphuc2448
+    - name: Phan Hải Đăng
+      exp: Thành viên
+      desc: "Lên ý tưởng.<br>Thiết kế sản phẩm.<br>Hỗ trợ thiết kế web."
+      img: './images/teams/phan_hai_dang.jpg'
+      contacts:
+        - icon: fb 
+          url: https://www.facebook.com/phan.hai.ang.988094  
+    - name: Nguyễn Đình Nam
+      exp: Thành viên
+      desc: "Lên ý tưởng.<br>Thiết kế sản phẩm.<br>Poster"
+      img: './images/teams/nguyen_dinh_nam.jpg'
+      contacts:
+        - icon: fb 
+          url: https://www.facebook.com/nam.nguyen.420611   
+    - name: Huỳnh Ngọc Nhân
+      exp: Thành viên
+      desc: "Lên ý tưởng.<br>Thiết kế sản phẩm.<br>Hỗ trợ làm web."
+      img: './images/teams/huynh_ngoc_nhan.jpg'
+      contacts:
+        - icon: fb 
+          url: https://www.facebook.com/huynh.ngoc.nhan.873311
+    - name: Nguyễn Ngọc Quang Trường
+      exp: Thành viên
+      desc: "Lên ý tưởng.<br>Thiết kế sản phẩm.<br>Hỗ trợ thiết kế web."
+      img: './images/teams/nguyen_ngoc_quang_truong.jpg'
+      contacts:
+        - icon: fb 
+          url: https://www.facebook.com/quangtruongreal.nguyen
+
+section_video:
+  title: Nhóm Medium Rare
+  subtitle: Ảnh chụp tập thể nhóm
+
+section_workflow:
+  suptitle: Quy Trình 
+  title: 4 Bước Để Sở Hữu Món Đồ Của Riêng Bạn
+  subtitle: Từ ý tưởng ban đầu đến khi cầm trên tay sản phẩm hoàn thiện.
+  items:
+    - num: "01"
+      title: Ý Tưởng
+      desc: Chọn mẫu có sẵn trên web hoặc gửi file ảnh meme, ý tưởng riêng cho Áo thun, Keycap, Móc khóa hay Sticker.
+      icon: './images/workflow/i1.svg'
+
+    - num: "02"
+      title: Bản mẫu
+      desc: Tụi mình lên bản vẽ mẫu thử 3D/mockup thực tế, căn chỉnh màu sắc và vị trí chuẩn nhất để bạn duyệt trước.
+      icon: './images/workflow/i2.svg'
+
+    - num: "03"
+      title: Chế Tác
+      desc: Sử dụng vật liệu tuyển chọn (phôi PBT dày dặn, mica acrylic trong suốt, vải cotton 100%) và công nghệ in bền màu.
+      icon: './images/workflow/i3.svg'
+
+    - num: "04"
+      title: Đóng Gói
+      desc: Kiểm tra tỉ mỉ từng chi tiết, đóng gói chống sốc an toàn và hỗ trợ giao siêu tốc đến bạn.
+      icon: './images/workflow/7.1.png'    
+
+section_stat:
+  items:
+    - year: 10/2026
+      desc: Thầy Bân giao Đồ án 1.
+    - year: 25/10/2026
+      desc: Bắt đầu dự án
+    - year: 26/11/2026
+      desc: Hoàn thành dự án
+    - year: 30/11/2026
+      desc: Trình bày
+
+section_services:
+  suptitle: về chúng mình
+  title: "Merchandise cho <b class='text--main'>sinh viên</b>, vì <b class='text--main'>sinh viên</b>."
+  subtitle: Code có thể bug, model có thể overfit, nhưng outfit thì không thể thiếu chất.
+  img: './images/6.2.png'
+  faq:
+    - term: Nguồn Cảm Hứng
+      def: "Tụi mình không tạo ra những chiếc áo vô hồn. Từng câu chữ, từng nét vẽ meme đều bắt nguồn từ chính trải nghiệm học tập thực tế: những đêm debug xuyên màn đêm, những khoảnh khắc model hội tụ, hay những câu chuyện vui chỉ dân công nghệ mới hiểu."
+    - term: Tôn Trọng Chất Riêng
+      def: "Dù bạn thích phong cách meme hài hước để mang lại tiếng cười cho bạn bè, hay chuộng gu tối giản (minimalism) thanh lịch mang dấu ấn HCMUS để tự tin lên công ty thực tập – Medium Rare đều có những thiết kế vừa vặn với cá tính của bạn."
+    - term: Chất Lượng và Giá Thành
+      def: "Hiểu được ngân sách sinh viên, tụi mình tối ưu chi phí sản xuất nhưng kiên quyết không thỏa hiệp với chất lượng: từ vải cotton 100% thoáng mát cho áo thun, nhựa PBT dày dặn cho keycap, đến mica acrylic trong suốt chống trầy cho móc khóa. Tất cả đều dùng công nghệ in bền màu kèm chính sách 1 đổi 1 tận tâm."

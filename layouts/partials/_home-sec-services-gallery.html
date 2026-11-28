@@ -1,0 +1,434 @@
+{{ $data := index hugo.Data .Site.Language.Lang }}
+
+{{ if $data.homepage.section_services_gallery }}
+{{ with $data.homepage.section_services_gallery }}
+{{ $cats := slice
+    (dict "name" `Áo thun` "id" `ao-thun` "url" `/products/#ao-thun` "img" `./images/categories/cat-ao-thun.jpg`)
+    (dict "name" `Keycap` "id" `keycap` "url" `/products/#keycap` "img" `./images/categories/cat-keycap.jpg`)
+    (dict "name" `Móc khóa` "id" `moc-khoa` "url" `/products/#moc-khoa` "img" `./images/categories/cat-moc-khoa.jpg`)
+    (dict "name" `Ốp lưng` "id" `op-lung` "url" `/products/#op-lung` "img" `./images/categories/cat-op-lung.jpg`)
+    (dict "name" `Sổ tay` "id" `so-tay` "url" `/products/#so-tay` "img" `./images/categories/cat-so-tay.jpg`)
+    (dict "name" `Sticker` "id" `sticker` "url" `/products/#sticker` "img" `./images/categories/cat-sticker.jpg`)
+    (dict "name" `Lót chuột` "id" `lot-chuot` "url" `/products/#lot-chuot` "img" `./images/categories/cat-lot-chuot.jpg`)
+    (dict "name" `Custom` "id" `custom` "url" `/products/#custom` "img" `./images/categories/custom.png`)
+}}
+{{ if and .categories (gt (len .categories) 0) }}
+    {{ $cats = .categories }}
+{{ end }}
+{{ $placeholders := slice
+    (dict "img" `./images/categories/placeholder-1.jpg` "alt" `Sắp ra mắt`)
+}}
+{{ if and .placeholders (gt (len .placeholders) 0) }}
+    {{ $placeholders = .placeholders }}
+{{ end }}
+
+<section class="section section--services-gallery" style="margin-bottom: 40px !important;">
+    <div class="container">
+        <hgroup style="margin-bottom: 24px;">
+            {{ with .suptitle }}<h2 class="subtitle">{{ . }}</h2>{{ end }}
+            {{ with .title }}<p class="h2">{{ . }}</p>{{ end }}
+        </hgroup>
+
+        <div class="cat-gallery-slider" id="catGallerySlider">
+            <div class="cat-gallery-track">
+
+                <div class="cat-gallery-slide">
+                    <div class="gallery gallery--3cols">
+                        <a href="{{ (index $cats 0).url | relURL }}" class="gallery__item-link" title="{{ (index $cats 0).name }}">
+                            <img src="{{ (index $cats 0).img | relURL }}" alt="{{ (index $cats 0).name }}" loading="lazy" width="400" height="340">
+                            <span class="gallery__item-badge">{{ (index $cats 0).name }}</span>
+                        </a>
+                        <a href="{{ (index $cats 1).url | relURL }}" class="gallery__item-link" title="{{ (index $cats 1).name }}">
+                            <img src="{{ (index $cats 1).img | relURL }}" alt="{{ (index $cats 1).name }}" loading="lazy" width="400" height="340">
+                            <span class="gallery__item-badge">{{ (index $cats 1).name }}</span>
+                        </a>
+                        <a href="{{ (index $cats 2).url | relURL }}" class="gallery__item-link" title="{{ (index $cats 2).name }}">
+                            <img src="{{ (index $cats 2).img | relURL }}" alt="{{ (index $cats 2).name }}" loading="lazy" width="400" height="340">
+                            <span class="gallery__item-badge">{{ (index $cats 2).name }}</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="cat-gallery-slide">
+                    <div class="gallery gallery--3cols">
+                        <a href="{{ (index $cats 3).url | relURL }}" class="gallery__item-link" title="{{ (index $cats 3).name }}">
+                            <img src="{{ (index $cats 3).img | relURL }}" alt="{{ (index $cats 3).name }}" loading="lazy" width="400" height="340">
+                            <span class="gallery__item-badge">{{ (index $cats 3).name }}</span>
+                        </a>
+                        <a href="{{ (index $cats 4).url | relURL }}" class="gallery__item-link" title="{{ (index $cats 4).name }}">
+                            <img src="{{ (index $cats 4).img | relURL }}" alt="{{ (index $cats 4).name }}" loading="lazy" width="400" height="340">
+                            <span class="gallery__item-badge">{{ (index $cats 4).name }}</span>
+                        </a>
+                        <a href="{{ (index $cats 5).url | relURL }}" class="gallery__item-link" title="{{ (index $cats 5).name }}">
+                            <img src="{{ (index $cats 5).img | relURL }}" alt="{{ (index $cats 5).name }}" loading="lazy" width="400" height="340">
+                            <span class="gallery__item-badge">{{ (index $cats 5).name }}</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="cat-gallery-slide">
+                    <div class="gallery gallery--3cols">
+                        <a href="{{ (index $cats 6).url | relURL }}" class="gallery__item-link" title="{{ (index $cats 6).name }}">
+                            <img src="{{ (index $cats 6).img | relURL }}" alt="{{ (index $cats 6).name }}" loading="lazy" width="400" height="340">
+                            <span class="gallery__item-badge">{{ (index $cats 6).name }}</span>
+                        </a>
+                        <a href="{{ (index $cats 7).url | relURL }}" class="gallery__item-link" title="{{ (index $cats 7).name }}">
+                            <img src="{{ (index $cats 7).img | relURL }}" alt="{{ (index $cats 7).name }}" loading="lazy" width="400" height="340">
+                            <span class="gallery__item-badge">{{ (index $cats 7).name }}</span>
+                        </a>
+                        <div class="gallery__item-placeholder" title="{{ (index $placeholders 0).alt }}">
+                            <img src="{{ (index $placeholders 0).img | relURL }}" alt="{{ (index $placeholders 0).alt }}" loading="lazy" width="400" height="340">
+                            <span class="gallery__item-badge gallery__item-badge--placeholder">{{ (index $placeholders 0).alt }}</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="embla__controls cat-gallery-controls">
+            <div class="embla__buttons">
+                <button class="embla__button embla__button--prev cat-btn--prev" type="button" aria-label="Danh mục trước">
+                    <svg class="icon" width="24" height="24">
+                        <use xlink:href="#arr-rt"></use>
+                    </svg>
+                </button>
+                <div class="cat-gallery-dots" id="catGalleryDots">
+                    <button class="cat-gallery-dot is-active" type="button" aria-label="Slide 1" data-slide-index="0"></button>
+                    <button class="cat-gallery-dot" type="button" aria-label="Slide 2" data-slide-index="1"></button>
+                    <button class="cat-gallery-dot" type="button" aria-label="Slide 3" data-slide-index="2"></button>
+                </div>
+                <button class="embla__button embla__button--next cat-btn--next" type="button" aria-label="Danh mục tiếp theo">
+                    <svg class="icon" width="24" height="24">
+                        <use xlink:href="#arr-lt"></use>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <style>
+
+            .cat-gallery-slider {
+                overflow: hidden !important;
+                width: 100% !important;
+                position: relative !important;
+            }
+
+            .cat-gallery-track {
+                display: flex !important;
+                width: 100% !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                transition: transform 0.45s cubic-bezier(0.25, 1, 0.5, 1) !important;
+                will-change: transform;
+            }
+
+            .cat-gallery-slide {
+                flex: 0 0 100% !important;
+                width: 100% !important;
+                min-width: 100% !important;
+                max-width: 100% !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                box-sizing: border-box !important;
+            }
+
+            .gallery--3cols {
+                display: grid !important;
+                grid-template-columns: repeat(3, 1fr) !important;
+                gap: 20px !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                width: 100% !important;
+                box-sizing: border-box !important;
+            }
+
+            .gallery--3cols > * {
+                display: block !important;
+                height: 340px !important;
+                min-height: 340px !important;
+                max-height: 340px !important;
+                overflow: hidden !important;
+                position: relative !important;
+                box-sizing: border-box !important;
+            }
+
+            .gallery--3cols img {
+                width: 100% !important;
+                height: 100% !important;
+                min-height: 340px !important;
+                max-height: 340px !important;
+                object-fit: cover !important;
+                display: block !important;
+                transition: transform 0.4s ease !important;
+            }
+
+            .gallery--3cols a:hover img {
+                transform: scale(1.04) !important;
+            }
+
+            .gallery--3cols > :nth-child(1),
+            .gallery--3cols > :nth-child(1) img {
+                grid-column: 1 !important;
+                border-radius: 0 0 0 10pc !important;
+            }
+
+            .gallery--3cols > :nth-child(2),
+            .gallery--3cols > :nth-child(2) img {
+                grid-column: 2 !important;
+                border-radius: 0 !important;
+            }
+
+            .gallery--3cols > :nth-child(3),
+            .gallery--3cols > :nth-child(3) img {
+                grid-column: 3 !important;
+                border-radius: 0 10pc 0 0 !important;
+            }
+
+            .cat-gallery-controls {
+                width: 100% !important;
+                margin-top: 14px !important;
+                margin-bottom: 0 !important;
+                display: flex !important;
+                justify-content: center !important;
+            }
+
+            .cat-gallery-dots {
+                display: flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+                gap: 10px !important;
+                margin: 0 6px !important;
+            }
+
+            .cat-gallery-dot {
+                width: 12px !important;
+                height: 12px !important;
+                border-radius: 50% !important;
+                background-color: rgba(255, 255, 255, 0.25) !important;
+                border: 2px solid rgba(255, 255, 255, 0.4) !important;
+                padding: 0 !important;
+                cursor: pointer !important;
+                transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1) !important;
+                outline: none !important;
+            }
+
+            .cat-gallery-dot:hover {
+                background-color: rgba(245, 158, 11, 0.6) !important;
+                border-color: #f59e0b !important;
+                transform: scale(1.15) !important;
+            }
+
+            .cat-gallery-dot.is-active {
+                background-color: #f59e0b !important;
+                border-color: #f59e0b !important;
+                box-shadow: 0 0 10px rgba(245, 158, 11, 0.7) !important;
+                transform: scale(1.25) !important;
+            }
+
+            .gallery__item-placeholder {
+                cursor: default !important;
+                user-select: none !important;
+            }
+
+            .gallery__item-badge {
+                position: absolute;
+                bottom: 20px;
+                left: 50%;
+                transform: translateX(-50%);
+                background: rgba(18, 18, 18, 0.88);
+                backdrop-filter: blur(8px);
+                -webkit-backdrop-filter: blur(8px);
+                color: #ffffff;
+                font-size: 13px;
+                font-weight: 700;
+                letter-spacing: 0.5px;
+                padding: 7px 18px;
+                border-radius: 999px;
+                border: 1px solid rgba(255, 255, 255, 0.22);
+                pointer-events: none;
+                transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+                z-index: 2;
+                white-space: nowrap;
+                display: inline-flex;
+                align-items: center;
+                box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+            }
+
+            .gallery__item-link:hover .gallery__item-badge {
+                background: #d78c43;
+                border-color: #d78c43;
+                color: #ffffff;
+                transform: translateX(-50%) translateY(-2px);
+                box-shadow: 0 6px 20px rgba(215, 140, 67, 0.4);
+            }
+
+            .gallery__item-badge--placeholder {
+                background: rgba(30, 30, 30, 0.88);
+                color: rgba(255, 255, 255, 0.6);
+                border-color: rgba(255, 255, 255, 0.12);
+            }
+
+            @media (max-width: 768px) {
+                .gallery--3cols {
+                    grid-template-columns: repeat(2, 1fr) !important;
+                    gap: 12px !important;
+                }
+
+                .gallery--3cols > :nth-child(1),
+                .gallery--3cols > :nth-child(1) img {
+                    grid-column: 1 / -1 !important;
+                    height: 180px !important;
+                    min-height: 180px !important;
+                    max-height: 180px !important;
+                    border-radius: 12px !important;
+                }
+
+                .gallery--3cols > :nth-child(2),
+                .gallery--3cols > :nth-child(2) img {
+                    grid-column: 1 !important;
+                    height: 130px !important;
+                    min-height: 130px !important;
+                    max-height: 130px !important;
+                    border-radius: 10px !important;
+                }
+
+                .gallery--3cols > :nth-child(3),
+                .gallery--3cols > :nth-child(3) img {
+                    grid-column: 2 !important;
+                    height: 130px !important;
+                    min-height: 130px !important;
+                    max-height: 130px !important;
+                    border-radius: 10px !important;
+                }
+
+                .gallery__item-badge {
+                    bottom: 10px !important;
+                    font-size: 11px !important;
+                    padding: 4px 12px !important;
+                }
+
+                .gallery--3cols > :nth-child(1) .gallery__item-badge {
+                    bottom: 12px !important;
+                    font-size: 12px !important;
+                    padding: 5px 14px !important;
+                }
+            }
+        </style>
+
+        <script>
+            (function () {
+                function initCatSlider() {
+                    const slider = document.getElementById('catGallerySlider');
+                    if (!slider) return;
+                    const track = slider.querySelector('.cat-gallery-track');
+                    const prevBtn = document.querySelector('.cat-btn--prev');
+                    const nextBtn = document.querySelector('.cat-btn--next');
+                    const dots = document.querySelectorAll('.cat-gallery-dot');
+
+                    if (!track || !prevBtn || !nextBtn) return;
+
+                    let currentIndex = 0;
+                    const totalSlides = 3;
+
+                    function updateSlider() {
+                        track.style.transform = 'translateX(-' + (currentIndex * 100) + '%)';
+                        prevBtn.disabled = (currentIndex === 0);
+                        nextBtn.disabled = (currentIndex === totalSlides - 1);
+
+                        dots.forEach(function (dot, index) {
+                            if (index === currentIndex) {
+                                dot.classList.add('is-active');
+                                dot.setAttribute('aria-current', 'true');
+                            } else {
+                                dot.classList.remove('is-active');
+                                dot.removeAttribute('aria-current');
+                            }
+                        });
+                    }
+
+                    function goToSlide(index) {
+                        if (index >= 0 && index < totalSlides) {
+                            currentIndex = index;
+                            updateSlider();
+                        }
+                    }
+
+                    prevBtn.onclick = function (e) {
+                        e.preventDefault();
+                        if (currentIndex > 0) {
+                            goToSlide(currentIndex - 1);
+                        }
+                    };
+
+                    nextBtn.onclick = function (e) {
+                        e.preventDefault();
+                        if (currentIndex < totalSlides - 1) {
+                            goToSlide(currentIndex + 1);
+                        }
+                    };
+
+                    dots.forEach(function (dot) {
+                        dot.onclick = function (e) {
+                            e.preventDefault();
+                            const slideIndex = parseInt(this.getAttribute('data-slide-index'), 10);
+                            if (!isNaN(slideIndex)) {
+                                goToSlide(slideIndex);
+                            }
+                        };
+                    });
+
+                    let touchStartX = 0;
+                    let touchStartY = 0;
+                    let touchEndX = 0;
+                    let touchEndY = 0;
+
+                    slider.addEventListener('touchstart', function (e) {
+                        if (e.touches && e.touches.length > 0) {
+                            touchStartX = e.touches[0].clientX;
+                            touchStartY = e.touches[0].clientY;
+                            touchEndX = touchStartX;
+                            touchEndY = touchStartY;
+                        }
+                    }, { passive: true });
+
+                    slider.addEventListener('touchmove', function (e) {
+                        if (e.touches && e.touches.length > 0) {
+                            touchEndX = e.touches[0].clientX;
+                            touchEndY = e.touches[0].clientY;
+                        }
+                    }, { passive: true });
+
+                    slider.addEventListener('touchend', function () {
+                        const deltaX = touchEndX - touchStartX;
+                        const deltaY = touchEndY - touchStartY;
+
+                        if (Math.abs(deltaX) > Math.abs(deltaY) && Math.abs(deltaX) > 40) {
+                            if (deltaX < -40) {
+
+                                if (currentIndex < totalSlides - 1) {
+                                    goToSlide(currentIndex + 1);
+                                }
+                            } else if (deltaX > 40) {
+
+                                if (currentIndex > 0) {
+                                    goToSlide(currentIndex - 1);
+                                }
+                            }
+                        }
+                    }, { passive: true });
+
+                    updateSlider();
+                }
+
+                if (document.readyState === 'loading') {
+                    document.addEventListener('DOMContentLoaded', initCatSlider);
+                } else {
+                    initCatSlider();
+                }
+            })();
+        </script>
+    </div>
+</section>
+{{ end }}
+{{ end }}
